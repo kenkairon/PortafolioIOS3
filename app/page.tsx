@@ -1,6 +1,6 @@
 "use client";
-
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   User,
   Code2,
@@ -54,8 +54,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [highlighted, setHighlighted] = useState<string | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
-  const highlightTimeout = useRef<ReturnType<typeof setTimeout>>();
-
+  const highlightTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wallpaper = wallpapers.find((w) => w.id === wallpaperId) ?? wallpapers[0];
 
   // Cargar preferencias guardadas en localStorage (solo en el navegador del visitante)
@@ -142,7 +141,7 @@ export default function Home() {
     return results.slice(0, 8);
   }, [searchQuery]);
 
-  const grid: { key: AppKey; label: string; icon: JSX.Element }[] = [
+  const grid: { key: AppKey; label: string; icon: React.ReactNode }[] = [
     { key: "sobreMi", label: "Perfil", icon: <User size={26} /> },
     { key: "habilidades", label: "Habilidades", icon: <Code2 size={26} /> },
     { key: "proyectos", label: "Proyectos", icon: <FolderKanban size={26} /> },
@@ -156,7 +155,7 @@ export default function Home() {
   ];
 
   const dockApps: AppKey[] = ["sobreMi", "habilidades", "proyectos", "contacto"];
-  const dockIcons: Record<AppKey, JSX.Element> = {
+  const dockIcons: Record<AppKey, React.ReactNode> = {
     sobreMi: <User size={24} />,
     habilidades: <Code2 size={24} />,
     proyectos: <FolderKanban size={24} />,
