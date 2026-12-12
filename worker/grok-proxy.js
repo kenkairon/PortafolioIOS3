@@ -10,7 +10,7 @@
 // Cambia esto por tu dominio real antes de desplegar.
 const ALLOWED_ORIGINS = [
   "https://kenkairon.github.io", // tu sitio en GitHub Pages
-  "https://portafolioios3.amplify.app/", // tu sitio en AWS Amplify
+  "https://portafolioios3.amplify.app", // tu sitio en AWS Amplify
   "http://localhost:3000", // para probar en desarrollo
   "http://localhost:3001", // Next.js usa este puerto si el 3000 está ocupado
 ];
