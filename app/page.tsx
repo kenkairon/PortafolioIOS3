@@ -17,7 +17,9 @@ import {
   Check,
   Moon,
   Sun,
+  Gamepad2,
 } from "lucide-react";
+import GameLauncher from "@/components/GameLauncher";
 import StatusBar from "@/components/StatusBar";
 import Dock from "@/components/Dock";
 import AppIcon from "@/components/AppIcon";
@@ -45,7 +47,7 @@ import {
   clearStoredPreferences,
 } from "@/lib/storage";
 
-type AppKey = "sobreMi" | "habilidades" | "proyectos" | "certificaciones" | "contacto" | "ajustes" | "chat" | "dejavoo" | "rag" | "sismos";
+type AppKey = "sobreMi" | "habilidades" | "proyectos" | "certificaciones" | "contacto" | "ajustes" | "chat" | "dejavoo" | "rag" | "sismos" | "juego";
 
 export default function Home() {
   const [openApp, setOpenApp] = useState<AppKey | null>(null);
@@ -152,10 +154,12 @@ export default function Home() {
     { key: "rag", label: "Pregunta un archivo", icon: <FileSearch size={26} /> },
     { key: "sismos", label: "Riesgos Naturales", icon: <Activity size={26} /> },
     { key: "ajustes", label: "Ajustes", icon: <Settings size={26} /> },
+    { key: "juego", label: "Neon Swarm", icon: <Gamepad2 size={26} /> },
   ];
 
   const dockApps: AppKey[] = ["sobreMi", "habilidades", "proyectos", "contacto"];
   const dockIcons: Record<AppKey, React.ReactNode> = {
+    juego: <Gamepad2 size={24} />,
     sobreMi: <User size={24} />,
     habilidades: <Code2 size={24} />,
     proyectos: <FolderKanban size={24} />,
@@ -168,6 +172,7 @@ export default function Home() {
     sismos: <Activity size={24} />,
   };
   const appLabels: Record<AppKey, string> = {
+    juego: "Neon Swarm",
     sobreMi: "Sobre mí",
     habilidades: "Habilidades",
     proyectos: "Proyectos",
@@ -354,7 +359,11 @@ export default function Home() {
             <EarthquakeApp />
           </AppSheet>
         )}
-
+        {openApp === "juego" && (
+          <AppSheet title="Neon Swarm" icon={<Gamepad2 size={16} />} gradient={appColors.juego} onClose={() => setOpenApp(null)}>
+            <GameLauncher />
+          </AppSheet>
+        )}
         {openApp === "ajustes" && (
           <AppSheet title="Ajustes" icon={<Settings size={16} />} gradient={appColors.ajustes} onClose={() => setOpenApp(null)}>
             <p className="text-[12.5px] font-semibold uppercase tracking-wide text-ios-textSub dark:text-white/40 mb-2">
@@ -403,6 +412,7 @@ export default function Home() {
               Restablecer valores predeterminados
             </button>
           </AppSheet>
+
         )}
       </div>
     </main>

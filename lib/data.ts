@@ -111,6 +111,7 @@ export const appColors: Record<string, string> = {
   dejavoo: "linear-gradient(160deg, #F97316, #DB2777)",
   rag: "linear-gradient(160deg, #14B8A6, #0EA5E9)",
   sismos: "linear-gradient(160deg, #F59E0B, #DC2626)",
+  juego: "linear-gradient(160deg, #7C3AED, #06B6D4)",
 };
 
 // Frases del gato asistente
@@ -120,3 +121,8 @@ export const catTips = [
   "En Ajustes puedes cambiar el fondo de pantalla y el modo oscuro.",
   "¿Buscas contratarlo? Toca el ícono de Contacto ✉️",
 ];
+
+export const juegoConfig = {
+  nombre: "Neon Swarm",
+  url: "https://game.amplify.app/",
+};
