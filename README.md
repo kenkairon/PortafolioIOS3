@@ -156,6 +156,7 @@ En `worker/grok-proxy.js`, cambia esta línea con tu dominio real de GitHub Page
 const ALLOWED_ORIGINS = [
   "https://tuusuario.github.io", // ← tu dominio real
   "http://localhost:3000",
+  
 ];
 ```
 
