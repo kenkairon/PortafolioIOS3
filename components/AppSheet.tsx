@@ -19,9 +19,10 @@ export default function AppSheet({ title, icon, gradient, onClose, children }: A
 
       <div className="relative w-full sm:w-[440px] sm:max-h-[80vh] h-[88vh] sm:h-auto glass-strong rounded-t-sheet sm:rounded-sheet shadow-ios flex flex-col animate-sheet-up overflow-hidden">
         {/* Manija de arrastre */}
-        <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
-          <div className="w-9 h-1.5 rounded-full bg-black/20 dark:bg-white/30" />
-        </div>
+        <div
+  className="absolute inset-x-0 top-0 h-40 opacity-25 dark:opacity-30 pointer-events-none"
+  style={{ background: gradient, maskImage: "linear-gradient(to bottom, black, transparent)", WebkitMaskImage: "linear-gradient(to bottom, black, transparent)" }}
+/>
 
         {/* Barra de navegación */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-black/5 dark:border-white/10">
